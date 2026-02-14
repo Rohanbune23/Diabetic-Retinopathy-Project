@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Diabetic Retinopathy Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="top-right-logout">
+    <span style="margin-right:10px;">
+        👤 {{ session['user'] }}
+    </span>
+    <a href="{{ url_for('logout') }}" class="btn-outline logout-btn">
+        Logout
+    </a>
+</div>
+
+
+<div class="main-card">
+
+    <h1 class="title">Diabetic Retinopathy Detection</h1>
+
+    <!-- ================= Upload Section ================= -->
+    <form action="/predict" method="post" enctype="multipart/form-data" class="upload-form">
+
+        <input type="file" id="fileInput" name="file" hidden required>
+
+        <label for="fileInput" class="file-btn">
+            📁 Choose Fundus Image
+        </label>
+
+        <span id="file-name">No file chosen</span>
+
+        <button type="submit" class="predict-btn">
+            🔍 Predict
+        </button>
+
+    </form>
+
+    <!-- ================= Uploaded Image ================= -->
+    {% if image %}
+    <div class="result-card">
+        <h3>Uploaded Fundus Image</h3>
+        <img src="{{ url_for('static', filename='uploads/' + image) }}" class="fundus-img">
+    </div>
+    {% endif %}
+
+    <!-- ================= Prediction Result ================= -->
+    {% if result %}
+    <div class="result-card">
+        <h3>Prediction Result</h3>
+        <p><b>Diagnosis:</b> {{ result }}</p>
+        <p><b>Confidence:</b> {{ confidence }}</p>
+        <p><b>Medical Explanation:</b><br>{{ explanation }}</p>
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+    const fileInput = document.getElementById("fileInput");
+    const fileName = document.getElementById("file-name");
+
+    fileInput.addEventListener("change", () => {
+        fileName.textContent = fileInput.files.length
+            ? fileInput.files[0].name
+            : "No file chosen";
+    });
+</script>
+
+
+
+</body>
+</html>
